@@ -24,3 +24,21 @@ Configuration objects could store data (for example, dimensions of the state), b
 
 ## Differentiable Manifolds
 Specialized instantiations of DiffManifold< >
+
+## B-splines on Differentiable Manifolds
+The design of this matches the design of the above. `DiffManifoldBSplines` are templated on `DiffManifoldBSplineConf` objects.
+
+For the user, there are helper classes. For example:
+```
+template <int ISplineOrder = Eigen::Dynamic, typename TTimePolicy = DefaultTimePolicy, typename TScalar = double>
+class UnitQuaternionBSpline {
+public:
+  typedef UnitQuaternionBSplineConfiguration<manifolds::UnitQuaternionManifoldConf<TScalar>, ISplineOrder, TTimePolicy> CONF;
+  typedef typename CONF::BSpline TYPE;
+};
+```
+and to use it, do:
+```
+UnitQuaternionBSpline< 4 >::TYPE myFourthOrderQuatBSpline;
+/// do work.
+```

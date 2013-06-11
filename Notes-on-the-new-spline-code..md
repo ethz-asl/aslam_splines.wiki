@@ -1,5 +1,6 @@
 # Concepts
 ## General
+### Configuration objects
 "Configuration" objects encode the hierarchy of manifold types. For example `UnitQuaternionManifoldConf` is derived from `LieGroupConf`, which is derived from `DiffManifoldConf`.
 
 Every differentiable manifold is a specialization of `DiffManifold<>` with the first template parameter a "Configuration" object.
@@ -19,5 +20,7 @@ class DiffManifold< UnitQuaternionManifoldConf<TScalar>, TConfigurationDerived> 
 }
 ```
 The parameter `TConfigurationDerived` is for the CRTP, but the class inherits from `DiffManifold< Conf::ParentConf >`. This adds the hierarchy to the real, instantiated class.
+
+Configuration objects could store data (for example, dimensions of the state), but they generally don't.
 
 ## Differentiable Manifolds

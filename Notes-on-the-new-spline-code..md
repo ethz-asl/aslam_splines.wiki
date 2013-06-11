@@ -42,3 +42,5 @@ and to use it, do:
 UnitQuaternionBSpline< 4 >::TYPE myFourthOrderQuatBSpline;
 /// do work.
 ```
+
+To evaluate a B-Spline, you have to get an evaluator (at a certain time) and then you can 
